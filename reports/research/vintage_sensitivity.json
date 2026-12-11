@@ -1,0 +1,66 @@
+{
+  "window": [
+    "1985-01",
+    "2024-11"
+  ],
+  "n_months": 479,
+  "series": [
+    {
+      "series": "Q1",
+      "sharpe_2026_01": 0.7876339588088835,
+      "sharpe_2026_06": 0.9221021691844746,
+      "delta_sharpe": 0.1344682103755911,
+      "pct_months_identical": 0.15031315240083507,
+      "corr_across_vintages": 0.8313795862766328
+    },
+    {
+      "series": "Q2",
+      "sharpe_2026_01": 0.6851823094921531,
+      "sharpe_2026_06": 0.6572225696929276,
+      "delta_sharpe": -0.027959739799225503,
+      "pct_months_identical": 0.162839248434238,
+      "corr_across_vintages": 0.8930741933456969
+    },
+    {
+      "series": "Q3",
+      "sharpe_2026_01": 0.7475094175226482,
+      "sharpe_2026_06": 0.8364679557596965,
+      "delta_sharpe": 0.08895853823704825,
+      "pct_months_identical": 0.15031315240083507,
+      "corr_across_vintages": 0.8260440751100565
+    },
+    {
+      "series": "Q4",
+      "sharpe_2026_01": 0.7090825425496792,
+      "sharpe_2026_06": 0.6659959145171754,
+      "delta_sharpe": -0.04308662803250374,
+      "pct_months_identical": 0.13987473903966596,
+      "corr_across_vintages": 0.7681988951494154
+    },
+    {
+      "series": "Q5",
+      "sharpe_2026_01": 0.17411968060169108,
+      "sharpe_2026_06": 0.2834797559266818,
+      "delta_sharpe": 0.1093600753249907,
+      "pct_months_identical": 0.15866388308977036,
+      "corr_across_vintages": 0.8661655414866819
+    },
+    {
+      "series": "Q1_minus_Q5",
+      "sharpe_2026_01": 0.5608002754127157,
+      "sharpe_2026_06": 0.4830722832217346,
+      "delta_sharpe": -0.07772799219098109,
+      "pct_months_identical": 0.48434237995824636,
+      "corr_across_vintages": 0.769729678525854
+    },
+    {
+      "series": "long_only",
+      "sharpe_2026_01": 0.9710282008238582,
+      "sharpe_2026_06": 0.9733253114764885,
+      "delta_sharpe": 0.0022971106526302743,
+      "pct_months_identical": 0.2254697286012526,
+      "corr_across_vintages": 0.9999222877114864
+    }
+  ],
+  "sensitivity_ratio_q1_vs_long_only": 58.537976924019816
+}

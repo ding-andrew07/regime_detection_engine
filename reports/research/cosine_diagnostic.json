@@ -1,0 +1,478 @@
+{
+  "params": {
+    "weights": {
+      "Market": 1.0,
+      "Yield curve": 1.0,
+      "Oil": 1.0,
+      "Copper": 1.0,
+      "Monetary policy": 1.0,
+      "Volatility": 1.0,
+      "Stock-bond correlation": 1.0
+    },
+    "mask_horizon": 36,
+    "similarity_window": 1,
+    "start": "1985-01-31",
+    "end": "2024-12-31",
+    "norm_thresholds": [
+      0.5,
+      1.0
+    ]
+  },
+  "euclidean_rebuild_max_abs_diff_eval_window": 0.0,
+  "euclidean_rebuild_max_abs_diff_all_rows": 0.07881865023187995,
+  "euclidean_rebuild_rows_differing": [
+    "2026-07",
+    "2026-08"
+  ],
+  "euclidean_cached_panel": {
+    "label": "Euclidean (cached panel)",
+    "n_eval_months": 480,
+    "nov2008_q5": 150,
+    "nov2008_eligible": 157,
+    "nov2008_rate": 0.9554140127388535,
+    "overlap_q5": 0.8148622570633628,
+    "overlap_q3": 0.5350823202951139,
+    "distinct_q5": 428,
+    "distinct_q3": 645,
+    "gini_q5": 0.5930466694209031,
+    "gini_q3": 0.42811306522627485,
+    "sharpe_q1": 0.9197668341124762,
+    "sharpe_q5": 0.28041512214355496,
+    "sharpe_spread": 0.48409830160853207,
+    "nw_t_spread": 2.7394400643421175,
+    "top10_q5_by_rate": [
+      {
+        "month": "2008-10",
+        "times_used": 151,
+        "eligible": 158,
+        "usage_rate": 0.956
+      },
+      {
+        "month": "2008-11",
+        "times_used": 150,
+        "eligible": 157,
+        "usage_rate": 0.955
+      },
+      {
+        "month": "2009-02",
+        "times_used": 147,
+        "eligible": 154,
+        "usage_rate": 0.955
+      },
+      {
+        "month": "2009-01",
+        "times_used": 147,
+        "eligible": 155,
+        "usage_rate": 0.948
+      },
+      {
+        "month": "2008-09",
+        "times_used": 150,
+        "eligible": 159,
+        "usage_rate": 0.943
+      },
+      {
+        "month": "2008-12",
+        "times_used": 147,
+        "eligible": 156,
+        "usage_rate": 0.942
+      },
+      {
+        "month": "2001-11",
+        "times_used": 215,
+        "eligible": 241,
+        "usage_rate": 0.892
+      },
+      {
+        "month": "1970-12",
+        "times_used": 426,
+        "eligible": 480,
+        "usage_rate": 0.888
+      },
+      {
+        "month": "2008-03",
+        "times_used": 146,
+        "eligible": 165,
+        "usage_rate": 0.885
+      },
+      {
+        "month": "2001-10",
+        "times_used": 214,
+        "eligible": 242,
+        "usage_rate": 0.884
+      }
+    ],
+    "top10_q5_by_count": [
+      {
+        "month": "1970-12",
+        "times_used": 426,
+        "eligible": 480
+      },
+      {
+        "month": "1973-12",
+        "times_used": 422,
+        "eligible": 480
+      },
+      {
+        "month": "1971-02",
+        "times_used": 418,
+        "eligible": 480
+      },
+      {
+        "month": "1973-08",
+        "times_used": 418,
+        "eligible": 480
+      },
+      {
+        "month": "1974-09",
+        "times_used": 416,
+        "eligible": 480
+      },
+      {
+        "month": "1970-05",
+        "times_used": 415,
+        "eligible": 480
+      },
+      {
+        "month": "1973-11",
+        "times_used": 414,
+        "eligible": 480
+      },
+      {
+        "month": "1970-06",
+        "times_used": 411,
+        "eligible": 480
+      },
+      {
+        "month": "1974-10",
+        "times_used": 406,
+        "eligible": 480
+      },
+      {
+        "month": "1971-01",
+        "times_used": 404,
+        "eligible": 480
+      }
+    ]
+  },
+  "euclidean_rerun": {
+    "label": "Euclidean (rerun)",
+    "n_eval_months": 480,
+    "nov2008_q5": 150,
+    "nov2008_eligible": 157,
+    "nov2008_rate": 0.9554140127388535,
+    "overlap_q5": 0.8148622570633628,
+    "overlap_q3": 0.5350823202951139,
+    "distinct_q5": 428,
+    "distinct_q3": 645,
+    "gini_q5": 0.5930466694209031,
+    "gini_q3": 0.42811306522627485,
+    "sharpe_q1": 0.9197668341124762,
+    "sharpe_q5": 0.28041512214355496,
+    "sharpe_spread": 0.48409830160853207,
+    "nw_t_spread": 2.7394400643421175,
+    "top10_q5_by_rate": [
+      {
+        "month": "2008-10",
+        "times_used": 151,
+        "eligible": 158,
+        "usage_rate": 0.956
+      },
+      {
+        "month": "2008-11",
+        "times_used": 150,
+        "eligible": 157,
+        "usage_rate": 0.955
+      },
+      {
+        "month": "2009-02",
+        "times_used": 147,
+        "eligible": 154,
+        "usage_rate": 0.955
+      },
+      {
+        "month": "2009-01",
+        "times_used": 147,
+        "eligible": 155,
+        "usage_rate": 0.948
+      },
+      {
+        "month": "2008-09",
+        "times_used": 150,
+        "eligible": 159,
+        "usage_rate": 0.943
+      },
+      {
+        "month": "2008-12",
+        "times_used": 147,
+        "eligible": 156,
+        "usage_rate": 0.942
+      },
+      {
+        "month": "2001-11",
+        "times_used": 215,
+        "eligible": 241,
+        "usage_rate": 0.892
+      },
+      {
+        "month": "1970-12",
+        "times_used": 426,
+        "eligible": 480,
+        "usage_rate": 0.888
+      },
+      {
+        "month": "2008-03",
+        "times_used": 146,
+        "eligible": 165,
+        "usage_rate": 0.885
+      },
+      {
+        "month": "2001-10",
+        "times_used": 214,
+        "eligible": 242,
+        "usage_rate": 0.884
+      }
+    ],
+    "top10_q5_by_count": [
+      {
+        "month": "1970-12",
+        "times_used": 426,
+        "eligible": 480
+      },
+      {
+        "month": "1973-12",
+        "times_used": 422,
+        "eligible": 480
+      },
+      {
+        "month": "1971-02",
+        "times_used": 418,
+        "eligible": 480
+      },
+      {
+        "month": "1973-08",
+        "times_used": 418,
+        "eligible": 480
+      },
+      {
+        "month": "1974-09",
+        "times_used": 416,
+        "eligible": 480
+      },
+      {
+        "month": "1970-05",
+        "times_used": 415,
+        "eligible": 480
+      },
+      {
+        "month": "1973-11",
+        "times_used": 414,
+        "eligible": 480
+      },
+      {
+        "month": "1970-06",
+        "times_used": 411,
+        "eligible": 480
+      },
+      {
+        "month": "1974-10",
+        "times_used": 406,
+        "eligible": 480
+      },
+      {
+        "month": "1971-01",
+        "times_used": 404,
+        "eligible": 480
+      }
+    ]
+  },
+  "cosine": {
+    "label": "Cosine",
+    "n_eval_months": 480,
+    "nov2008_q5": 81,
+    "nov2008_eligible": 157,
+    "nov2008_rate": 0.5159235668789809,
+    "overlap_q5": 0.682109597297336,
+    "overlap_q3": 0.4096193354822078,
+    "distinct_q5": 622,
+    "distinct_q3": 647,
+    "gini_q5": 0.42985470041143725,
+    "gini_q3": 0.3271816597963343,
+    "sharpe_q1": 0.7010897712904388,
+    "sharpe_q5": 0.5506319863471456,
+    "sharpe_spread": 0.18266377161413277,
+    "nw_t_spread": 1.0807887915006416,
+    "top10_q5_by_rate": [
+      {
+        "month": "2001-08",
+        "times_used": 154,
+        "eligible": 244,
+        "usage_rate": 0.631
+      },
+      {
+        "month": "2001-06",
+        "times_used": 155,
+        "eligible": 246,
+        "usage_rate": 0.63
+      },
+      {
+        "month": "2001-09",
+        "times_used": 148,
+        "eligible": 243,
+        "usage_rate": 0.609
+      },
+      {
+        "month": "2001-07",
+        "times_used": 146,
+        "eligible": 245,
+        "usage_rate": 0.596
+      },
+      {
+        "month": "2001-10",
+        "times_used": 142,
+        "eligible": 242,
+        "usage_rate": 0.587
+      },
+      {
+        "month": "2002-06",
+        "times_used": 137,
+        "eligible": 234,
+        "usage_rate": 0.585
+      },
+      {
+        "month": "2002-08",
+        "times_used": 135,
+        "eligible": 232,
+        "usage_rate": 0.582
+      },
+      {
+        "month": "2001-03",
+        "times_used": 143,
+        "eligible": 249,
+        "usage_rate": 0.574
+      },
+      {
+        "month": "2001-04",
+        "times_used": 142,
+        "eligible": 248,
+        "usage_rate": 0.573
+      },
+      {
+        "month": "2002-07",
+        "times_used": 133,
+        "eligible": 233,
+        "usage_rate": 0.571
+      }
+    ],
+    "top10_q5_by_count": [
+      {
+        "month": "1982-03",
+        "times_used": 239,
+        "eligible": 477
+      },
+      {
+        "month": "1982-06",
+        "times_used": 233,
+        "eligible": 474
+      },
+      {
+        "month": "1982-04",
+        "times_used": 230,
+        "eligible": 476
+      },
+      {
+        "month": "1982-07",
+        "times_used": 226,
+        "eligible": 473
+      },
+      {
+        "month": "1975-01",
+        "times_used": 221,
+        "eligible": 480
+      },
+      {
+        "month": "1982-02",
+        "times_used": 219,
+        "eligible": 478
+      },
+      {
+        "month": "1982-05",
+        "times_used": 210,
+        "eligible": 475
+      },
+      {
+        "month": "1975-02",
+        "times_used": 206,
+        "eligible": 480
+      },
+      {
+        "month": "1970-10",
+        "times_used": 200,
+        "eligible": 480
+      },
+      {
+        "month": "1974-09",
+        "times_used": 197,
+        "eligible": 480
+      }
+    ]
+  },
+  "norms": {
+    "n_pool": 697,
+    "n_eval": 480,
+    "pool_quantiles": {
+      "p1": 0.9108284480527099,
+      "p5": 1.1932650100904265,
+      "p10": 1.370593449234045,
+      "p25": 1.8777744296734276,
+      "p50": 2.8142839453338024
+    },
+    "zero_norm": 0,
+    "smallest_10": [
+      {
+        "month": "1972-03",
+        "norm": 0.650808311045819
+      },
+      {
+        "month": "1984-10",
+        "norm": 0.8134914288640098
+      },
+      {
+        "month": "2014-07",
+        "norm": 0.8198005231946252
+      },
+      {
+        "month": "1993-01",
+        "norm": 0.863210956603924
+      },
+      {
+        "month": "2016-10",
+        "norm": 0.8664061691219691
+      },
+      {
+        "month": "1972-04",
+        "norm": 0.873677110818325
+      },
+      {
+        "month": "2011-10",
+        "norm": 0.8917842985741904
+      },
+      {
+        "month": "1993-02",
+        "norm": 0.9116219542809816
+      },
+      {
+        "month": "2011-11",
+        "norm": 0.9130050133187628
+      },
+      {
+        "month": "2016-03",
+        "norm": 0.9154194446347421
+      }
+    ],
+    "pool_below_0.5": 0,
+    "eval_below_0.5": 0,
+    "pool_below_1.0": 15,
+    "eval_below_1.0": 10
+  }
+}

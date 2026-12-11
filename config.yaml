@@ -1,0 +1,181 @@
+paths:
+  data_dir:      "data"
+  cache_dir:     "cache"
+  reports_dir:   "reports"
+
+# src/state_variables/
+state_variables:
+  data_sources:
+    market_file:        "spx_monthly.xlsx"     # SPX levels (monthly)
+    copper_file:        "copper_monthly.xlsx"  # Copper spot
+    spx_daily_file:     "spx_daily.xlsx"       # daily SPX for realised σ + corr
+
+    # FRED tickers
+    gs10:  "GS10"       # 10-Y constant-maturity yield
+    tb3ms: "TB3MS"      # 3-month T-bill (also used for slope & policy)
+    wti:   "WTISPLC"    # WTI spot
+    dgs10: "DGS10"      # daily 10-Y yield for corr series
+
+    # Market‐data APIs
+    vix_ticker: "^VIX"  # yfinance symbol for VIX
+
+  # Data is BUILT through this date. Keep it at the latest available vintage --
+  # extending the inputs forward cannot contaminate the replication, because the
+  # analog pool for month T is strictly months < T and every transform
+  # (12-month difference, rolling sigma, winsorize) is backward-looking. The
+  # 1985-2024 replication window is enforced separately by
+  # backtest.back_test_end_date.
+  end_date: "2026-08-31"
+  extend_price_data: true         # append live data after the local xlsx files end (2024-12)
+  diff_months:   12               # 12-month difference (z-score)
+  rolling_years: 10               # 10-year rolling σ  (z-score)
+  rolling_min_periods: 12         # minimum periods (12 months = 1 year) for rolling std calculation (z-score)
+  winsorize:
+    lower: -3
+    upper: 3
+
+  # src/state_variables/similarity_score.py
+  similarity_score:
+    variable_weights:
+      Market: 1.0                   # Market level (log S&P 500)
+      "Yield curve": 1.0            # 10Y - 3M yield spread
+      Oil: 1.0                      # WTI oil price
+      Copper: 1.0                   # Copper price
+      "Monetary policy": 1.0        # 3-month T-bill rate
+      Volatility: 1.0               # Realized vol / VIX
+      "Stock-bond correlation": 1.0 # 3-year rolling correlation
+    mask_horizon:  36               # months excluded to avoid momentum bias (default: 36 months), change to 0 for similar_periods.py visualization
+    similarity_window: 1            # rolling window for similarity calculation (1, 3, or 6 months)
+
+  # src/state_variables/factor_returns.py
+  factor_returns:
+    end_date: "2026-08-31"          # build through the current vintage; the replication
+                                    # window is pinned by backtest.back_test_end_date
+
+# src/backtest/
+backtest:
+  n_buckets: 5                    # number of buckets for backtest
+  back_test_start_date: "1985-01-31" # start date for backtest
+  # Pins the headline replication to the paper's 1985-2024 sample so the
+  # published comparison (Q1 0.95, Q5 0.17, LO 1.0, spread 0.82/0.37) stays
+  # like-for-like. Set to null to run through the latest data, which is the
+  # post-publication out-of-sample test -- the paper appeared in September 2025
+  # with data through 2024, so anything after that is genuinely out of sample
+  # for the paper itself.
+  back_test_end_date: "2024-12-31"
+  forward_look_months: 1          # number of months to look forward for returns (default: 1 month)
+  vol_target: 0.15                # 15 % annual vol for targeting
+  vol_window: 36                  # rolling window for vol targeting
+  exhibit12_enabled: false        # if true, back_test.py runs 6 extra sweeps for Exhibit 12 (slow)
+
+# src/analysis/
+analysis:
+  # src/analysis/similar_periods.py
+  similar_periods:
+    target_month: "2024-12"         # default target month for similar_periods.py
+
+  # src/analysis/clustering_analysis.py
+  clustering_analysis:
+    k_min: 2                        # minimum number of clusters to test
+    k_max: 6                        # maximum number of clusters to test
+    random_state: 42                # random seed for reproducibility
+    n_init: 10                      # number of k-means initializations
+    max_iter: 300                   # maximum iterations for k-means
+    pca_n_components: 2             # number of principal components for visualization
+
+  # src/analysis/equal_weighted_exhibit.py (not run standalone; triggered from back_test.py)
+  equal_weighted:
+    enabled: false                        # if true, back_test.py writes reports/analysis/equal_weighted/exhibit_equal_weighted_performance.png
+
+# src/regime_shifts/
+regime_shifts:
+  # Shared catalog for detection_quality.py and left_tail_analysis.py
+  known_events:
+    - name: "1987_crash"
+      shock_start: "1987-10-31"
+      shock_end: "1987-12-31"
+    - name: "1990_recession"
+      shock_start: "1990-07-31"
+      shock_end: "1990-10-31"
+    - name: "1998_LTCM"
+      shock_start: "1998-08-31"
+      shock_end: "1998-10-31"
+    - name: "dotcom_bust"
+      shock_start: "2000-03-31"
+      shock_end: "2002-10-31"
+    - name: "GFC"
+      shock_start: "2007-08-31"
+      shock_end: "2009-03-31"
+    - name: "2011_downgrade"
+      shock_start: "2011-07-31"
+      shock_end: "2011-10-31"
+    - name: "2015_china_scare"
+      shock_start: "2015-08-31"
+      shock_end: "2015-09-30"
+    - name: "2018_Q4"
+      shock_start: "2018-10-31"
+      shock_end: "2018-12-31"
+    - name: "COVID"
+      shock_start: "2020-02-29"
+      shock_end: "2020-03-31"
+    - name: "2022_bear"
+      shock_start: "2022-01-31"
+      shock_end: "2022-10-31"
+
+  # src/regime_shifts/regime_shift.py
+  regime_shift:
+    lookback_periods: [12, 24, 36, 48]  # months for EWMA calculation (1-year, 2-year, 3-year, 4-year)
+
+  # src/regime_shifts/alpha_by_regime.py
+  alpha_by_regime:
+    regime_method: "phase"                   # method for regime labeling: "phase", "percentile", or "absolute"
+    low_threshold_percentile: 0.40           # lower EWMA percentile for phase method (stable vs elevated)
+    high_threshold_percentile: 0.75          # upper EWMA percentile for phase method (elevated vs crisis)
+    regime_threshold_percentile: 0.75         # percentile threshold (0-1) used when method="percentile"
+    regime_threshold_absolute: 0.5           # absolute EWMA value threshold used when method="absolute"
+
+  # src/regime_shifts/regime_age.py
+  regime_age:
+    age_bin_edges: [0, 6, 12, 24]           # bucket edges in months (last bucket is open-ended)
+    age_bin_labels: ["0-6", "6-12", "12-24", "24+"]
+    strategy: "Q1_minus_Q5"                 # backtest column to analyze
+
+  # src/regime_shifts/detection_quality.py
+  detection_quality:
+    stable_buffer_months: 6                    # exclude N months around each event from "stable" pool
+    lag_anchor: "shock_end"                    # "shock_end" | "shock_start" — anchor for resolution lag
+    detection_window_months: 24                # max months after shock_start to count as "detected"
+
+  # src/regime_shifts/left_tail_analysis.py
+  left_tail:
+    event_anchor: "shock_end"                 # "shock_end" | "shock_start" — anchor for crisis-linked lookback
+    transition_lookback_months: 6             # known event anchor must fall in [t-lookback, t] for crisis-linked
+    post_event_window_months: 12              # episode must enter crisis_onset/resolution within this window
+    post_transition_windows: [3, 6, 12]       # horizons (months) for post-transition alpha slices
+    stabilization_age_months: 6               # age bucket boundary for pre-stabilization analysis
+    strategy: "Q1_minus_Q5"                   # backtest column to analyze
+
+  # src/regime_shifts/regime_gating.py (hooks into back_test.py when enabled)
+  regime_gating:
+    enabled: false                          # scale backtest returns by regime exposure (0 = cash, 1 = full)
+                                            # Keep false for the paper-replication baseline.
+    mode: "resolution_only"                  # "resolution_only" | "exclude_crisis_onset"
+    expanding_thresholds: true              # compute phase thresholds on an expanding window rather than the
+                                            # full sample. Required for a trading decision: full-sample
+                                            # quantiles make 1985's exposure depend on data through 2024.
+    delta_window: 1                         # months over which the EWMA direction is measured. 1 is the
+                                            # original rule and is why the median regime episode is 1 month;
+                                            # 3 smooths the crisis_onset <-> resolution flip.
+
+# src/extensions/
+extensions:
+  efficacy_score:
+    enabled: false                      # Enable efficacy score extension for confidence scaling
+    bootstrap_iterations: 200           # Number of bootstrap iterations (default: 200)
+    random_seed: 42                     # random seed for efficacy bootstrap
+    save_series: true                   # Save efficacy and multiplier time series for plotting
+
+  random_long_bias:
+    enabled: false                        # generate random long bias investigation exhibit
+    random_long_bias: 0.75                # probability of long signal in random bias (default: 0.75 = 75% long bias)
+    random_seed: 42                       # random seed for reproducibility

@@ -1,0 +1,109 @@
+{
+  "multiplicity": {
+    "raw_p": 0.2672358940418609,
+    "t": 1.1094504841833008,
+    "bonferroni_threshold": 0.0029411764705882353,
+    "survives_holm": false,
+    "n_tests": 17,
+    "expected_false_positives": 0.8500000000000001
+  },
+  "agreement": {
+    "timing_t": 1.1094504841833008,
+    "forecast_beta": 0.0099511919811674,
+    "forecast_t": 0.5534080466579173,
+    "placebo_p": 0.09
+  },
+  "robustness": [
+    {
+      "perturbation": "n_buckets=3",
+      "q1_sharpe": 0.9948348458301277,
+      "timing_ann_pct": 0.4245086805555557,
+      "t": 1.2412991775966296,
+      "ci_low": -0.33579891493055547,
+      "ci_high": 1.31344261284722,
+      "significant": false
+    },
+    {
+      "perturbation": "n_buckets=5",
+      "q1_sharpe": 0.9041838914746414,
+      "timing_ann_pct": 0.4541107638888889,
+      "t": 1.1094504841833008,
+      "ci_low": -0.20962787760416662,
+      "ci_high": 1.1671775,
+      "significant": false
+    },
+    {
+      "perturbation": "n_buckets=10",
+      "q1_sharpe": 0.8794682989900711,
+      "timing_ann_pct": 1.0500473958333332,
+      "t": 1.852901102143851,
+      "ci_low": 0.12872424045138886,
+      "ci_high": 2.098690933159722,
+      "significant": true
+    },
+    {
+      "perturbation": "mask_horizon=12",
+      "q1_sharpe": 0.8787761121820215,
+      "timing_ann_pct": 0.3357685763888889,
+      "t": 0.8295718929113355,
+      "ci_low": -0.32158165364583324,
+      "ci_high": 1.0370016406249998,
+      "significant": false
+    },
+    {
+      "perturbation": "mask_horizon=24",
+      "q1_sharpe": 0.7550019840958991,
+      "timing_ann_pct": -0.1010630208333333,
+      "t": -0.2347085530525011,
+      "ci_low": -0.8041802473958332,
+      "ci_high": 0.5651362499999995,
+      "significant": false
+    },
+    {
+      "perturbation": "mask_horizon=60",
+      "q1_sharpe": 0.80528277884596,
+      "timing_ann_pct": 0.13252378472222215,
+      "t": 0.3198017157516883,
+      "ci_low": -0.562704765625,
+      "ci_high": 0.8101281944444441,
+      "significant": false
+    }
+  ],
+  "stability": [
+    {
+      "period": "1980s",
+      "n_months": 60,
+      "timing_ann_pct": -0.942524652777778
+    },
+    {
+      "period": "1990s",
+      "n_months": 120,
+      "timing_ann_pct": -0.2572559027777777
+    },
+    {
+      "period": "2000s",
+      "n_months": 120,
+      "timing_ann_pct": 1.266535763888889
+    },
+    {
+      "period": "2010s",
+      "n_months": 120,
+      "timing_ann_pct": 0.6867746527777777
+    },
+    {
+      "period": "2020s",
+      "n_months": 60,
+      "timing_ann_pct": 1.1833017361111118
+    },
+    {
+      "period": "pre-2010",
+      "n_months": 300,
+      "timing_ann_pct": 0.21520701388888908
+    },
+    {
+      "period": "post-2010",
+      "n_months": 180,
+      "timing_ann_pct": 0.8522836805555558
+    }
+  ]
+}

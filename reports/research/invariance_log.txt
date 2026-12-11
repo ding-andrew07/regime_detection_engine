@@ -1,0 +1,78 @@
+Validating the fast distance builder...
+  fast distance builder validated against cache (5,679 pairs, max abs diff < 1e-9)
+
+[1/4] baseline + bucket count
+      n_buckets=3
+
+Factor data after -1 shift (tail):
+               MKT     SMB     HML     RMW     CMA     MOM
+Date                                                      
+2024-08-31  0.0173 -0.0092 -0.0277  0.0020 -0.0029 -0.0062
+2024-09-30 -0.0100 -0.0089  0.0086 -0.0148  0.0098  0.0300
+2024-10-31  0.0649  0.0459  0.0015 -0.0231 -0.0205  0.0100
+2024-11-30 -0.0315 -0.0383 -0.0300  0.0189 -0.0121 -0.0030
+2024-12-31     NaN     NaN     NaN     NaN     NaN     NaN
+
+Last row has NaN values: True
+      n_buckets=5 (baseline)
+      n_buckets=10
+
+[2/4] mask horizon
+      mask_horizon=12
+      mask_horizon=24
+      mask_horizon=36
+      mask_horizon=60
+
+[3/4] similarity window
+      similarity_window=1
+      similarity_window=3
+      similarity_window=6
+
+[4/4] leave-one-state-variable-out
+      drop Market
+      drop Yield curve
+      drop Oil
+      drop Copper
+      drop Monetary policy
+      drop Volatility
+      drop Stock-bond correlation
+
+================================================================================================================
+INVARIANCE SWEEP — does the null hold however the build is varied?
+================================================================================================================
+
+             axis                      config  q1_sharpe  spread_sharpe  lo_sharpe  timing_ann_pct  timing_ci_low  timing_ci_high  timing_significant  forecast_beta  forecast_t  placebo_p
+        n_buckets                 n_buckets=3     0.9073         0.2848      0.971          0.3386        -0.2357          0.8826               False        -0.0069     -0.3506     0.4700
+        n_buckets      n_buckets=5 (baseline)     0.7876         0.5608      0.971          0.0037        -0.8747          0.7219               False        -0.0075     -0.3751     0.1075
+        n_buckets                n_buckets=10     0.5027         0.3808      0.971         -0.4940        -1.7059          0.5529               False        -0.0129     -0.6912     0.2475
+     mask_horizon             mask_horizon=12     0.8535         0.5587      0.971          0.3397        -0.7014          1.3402               False        -0.0187     -0.9439     0.0750
+     mask_horizon             mask_horizon=24     0.8060         0.5095      0.971          0.1664        -0.8450          1.1626               False        -0.0133     -0.6493     0.1775
+     mask_horizon             mask_horizon=36     0.7876         0.5608      0.971          0.0037        -0.8747          0.7219               False        -0.0075     -0.3751     0.1075
+     mask_horizon             mask_horizon=60     0.7766         0.4817      0.971          0.1007        -0.7037          0.8103               False        -0.0036     -0.1892     0.1900
+similarity_window         similarity_window=1     0.7876         0.5608      0.971          0.0037        -0.8747          0.7219               False        -0.0075     -0.3751     0.1075
+similarity_window         similarity_window=3     0.6460         0.2717      0.971         -0.2065        -1.1712          0.6461               False        -0.0020     -0.1052     0.6975
+similarity_window         similarity_window=6     0.7235         0.3279      0.971          0.3585        -0.4274          1.1672               False        -0.0007     -0.0387     0.3575
+    leave_one_out                 drop Market     0.6046         0.1115      0.971         -0.6865        -1.9781          0.4226               False        -0.0242     -1.1610     0.8525
+    leave_one_out            drop Yield curve     0.8800         0.4067      0.971          0.3388        -0.4618          1.0561               False         0.0078      0.4138     0.2450
+    leave_one_out                    drop Oil     0.8082         0.2941      0.971          0.4665        -0.3742          1.3574               False         0.0023      0.1072     0.3500
+    leave_one_out                 drop Copper     1.0310         0.5340      0.971          0.9225         0.1901          1.6788                True         0.0034      0.1807     0.1075
+    leave_one_out        drop Monetary policy     0.7563         0.3516      0.971         -0.0450        -1.0138          0.8429               False        -0.0069     -0.3166     0.3025
+    leave_one_out             drop Volatility     0.8758         0.5545      0.971          0.3209        -0.4233          1.0863               False        -0.0109     -0.5583     0.0900
+    leave_one_out drop Stock-bond correlation     0.8403         0.5017      0.971          0.3572        -0.3796          1.0882               False         0.0006      0.0306     0.2075
+
+----------------------------------------------------------------------------------------------------------------
+Configurations with a significantly positive timing component: 1 of 17
+Q1 Sharpe range across configurations: 0.503 to 1.031
+Timing component range: -0.686% to +0.922% per year
+Forecast beta range: -0.0242 to +0.0078
+
+VERDICT: at least one configuration shows significant timing.
+Per the pre-registered rule, those configurations become the headline
+and the conclusion narrows to the builds where the null holds:
+     config  q1_sharpe  timing_ann_pct  timing_t
+drop Copper      1.031          0.9225    2.4055
+----------------------------------------------------------------------------------------------------------------
+
+wrote reports\research\invariance_sweep.csv
+
+wrote reports\research\exhibit_r3_invariance.png

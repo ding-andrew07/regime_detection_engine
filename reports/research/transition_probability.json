@@ -1,0 +1,66 @@
+{
+  "n_months": 477,
+  "horizon_months": 6,
+  "sweep": [
+    {
+      "threshold": 0.5,
+      "n_warnings": 238,
+      "precision": 0.3067226890756303,
+      "base_rate": 0.28721174004192873,
+      "lift": 1.0679322824020119,
+      "recall": 0.6785714285714286,
+      "median_lead_months": 3.0,
+      "false_positive_rate": 0.41260744985673353,
+      "sharpe_when_warned": 0.43541269559870727,
+      "sharpe_when_quiet": 0.7428593157574503
+    },
+    {
+      "threshold": 0.6,
+      "n_warnings": 182,
+      "precision": 0.34615384615384615,
+      "base_rate": 0.28721174004192873,
+      "lift": 1.2052217855137561,
+      "recall": 0.6428571428571429,
+      "median_lead_months": 3.0,
+      "false_positive_rate": 0.27793696275071633,
+      "sharpe_when_warned": 0.4238315152850881,
+      "sharpe_when_quiet": 0.6980982656912285
+    },
+    {
+      "threshold": 0.7,
+      "n_warnings": 126,
+      "precision": 0.3333333333333333,
+      "base_rate": 0.28721174004192873,
+      "lift": 1.1605839416058392,
+      "recall": 0.5714285714285714,
+      "median_lead_months": 3.0,
+      "false_positive_rate": 0.15759312320916904,
+      "sharpe_when_warned": 0.5475717721130369,
+      "sharpe_when_quiet": 0.5986175977378919
+    },
+    {
+      "threshold": 0.8,
+      "n_warnings": 87,
+      "precision": 0.27586206896551724,
+      "base_rate": 0.28721174004192873,
+      "lift": 0.9604832620186257,
+      "recall": 0.32142857142857145,
+      "median_lead_months": 3.0,
+      "false_positive_rate": 0.09455587392550144,
+      "sharpe_when_warned": 0.21228181799690518,
+      "sharpe_when_quiet": 0.6861317260760478
+    },
+    {
+      "threshold": 0.9,
+      "n_warnings": 43,
+      "precision": 0.27906976744186046,
+      "base_rate": 0.28721174004192873,
+      "lift": 0.971651672042098,
+      "recall": 0.17857142857142858,
+      "median_lead_months": 2.0,
+      "false_positive_rate": 0.04011461318051576,
+      "sharpe_when_warned": -0.14147602264647133,
+      "sharpe_when_quiet": 0.6826846326001181
+    }
+  ]
+}

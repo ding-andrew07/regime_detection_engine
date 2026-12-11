@@ -1,0 +1,325 @@
+{
+  "baseline": {
+    "Q1": {
+      "sharpe": 0.9197668341124762,
+      "corr_to_LO": 0.6425132119499893
+    },
+    "Q2": {
+      "sharpe": 0.6552525259507755,
+      "corr_to_LO": 0.8070672704768423
+    },
+    "Q3": {
+      "sharpe": 0.8302240928892938,
+      "corr_to_LO": 0.8261632987123853
+    },
+    "Q4": {
+      "sharpe": 0.6640594874882847,
+      "corr_to_LO": 0.7473646252357337
+    },
+    "Q5": {
+      "sharpe": 0.28041512214355496,
+      "corr_to_LO": 0.6212414964811959
+    },
+    "Q1_minus_Q5": {
+      "sharpe": 0.48409830160853207,
+      "corr_to_LO": -0.05412231524077182
+    },
+    "long_only": {
+      "sharpe": 0.970845452550003,
+      "corr_to_LO": 1.0
+    }
+  },
+  "baseline_tests": {
+    "spread_nw_tstat": 2.7394400643421175,
+    "spread_boot": {
+      "sharpe": 0.48409830160853207,
+      "ci_low": 0.15165331658338907,
+      "ci_high": 0.8062159089342978,
+      "p_gt_zero": 0.003
+    },
+    "spread_vs_LO": {
+      "diff": -0.4867471509414709,
+      "ci_low": -0.9994881598528195,
+      "ci_high": 0.0049927966246377815,
+      "p_le_zero": 0.9734
+    },
+    "spread_subperiods": [
+      {
+        "period": "1980s",
+        "n_months": 60,
+        "ann_return": 0.036326666666666674,
+        "sharpe": 0.5133786828678757
+      },
+      {
+        "period": "1990s",
+        "n_months": 120,
+        "ann_return": 0.03237333333333333,
+        "sharpe": 0.6471386129563766
+      },
+      {
+        "period": "2000s",
+        "n_months": 120,
+        "ann_return": 0.01518666666666667,
+        "sharpe": 0.27033754228887885
+      },
+      {
+        "period": "2010s",
+        "n_months": 120,
+        "ann_return": 0.03435333333333333,
+        "sharpe": 0.9774577383630138
+      },
+      {
+        "period": "2020s",
+        "n_months": 60,
+        "ann_return": 0.008526666666666672,
+        "sharpe": 0.12588724583279962
+      },
+      {
+        "period": "design (pre-split)",
+        "n_months": 300,
+        "ann_return": 0.02628933333333333,
+        "sharpe": 0.4613561690028671
+      },
+      {
+        "period": "hold-out (post-split)",
+        "n_months": 180,
+        "ann_return": 0.025744444444444452,
+        "sharpe": 0.5315489568280929
+      }
+    ]
+  },
+  "decomposition": [
+    {
+      "bucket": "Q1",
+      "tilt_ann_pct": 3.5751043402777767,
+      "timing_ann_pct": 0.426937326388889,
+      "total_ann_pct": 4.002041666666666,
+      "timing_share": 0.10667988040826386
+    },
+    {
+      "bucket": "Q2",
+      "tilt_ann_pct": 3.538681249999999,
+      "timing_ann_pct": -0.6941395833333334,
+      "total_ann_pct": 2.844541666666666,
+      "timing_share": -0.24402510656374055
+    },
+    {
+      "bucket": "Q3",
+      "tilt_ann_pct": 3.4606348958333326,
+      "timing_ann_pct": 0.06257343750000002,
+      "total_ann_pct": 3.523208333333333,
+      "timing_share": 0.01776035691900139
+    },
+    {
+      "bucket": "Q4",
+      "tilt_ann_pct": 3.1780887152777777,
+      "timing_ann_pct": -0.19004704861111105,
+      "total_ann_pct": 2.988041666666666,
+      "timing_share": -0.06360254300707914
+    },
+    {
+      "bucket": "Q5",
+      "tilt_ann_pct": 1.868146006944444,
+      "timing_ann_pct": -0.47460434027777765,
+      "total_ann_pct": 1.393541666666667,
+      "timing_share": -0.3405742014252254
+    },
+    {
+      "bucket": "Q1-Q5",
+      "tilt_ann_pct": 1.7069583333333325,
+      "timing_ann_pct": 0.9015416666666667,
+      "total_ann_pct": 2.6084999999999994,
+      "timing_share": 0.34561689348923397
+    }
+  ],
+  "timing_tests": {
+    "Q1": {
+      "quintile": 1,
+      "timing_ann_pct": 0.42693732638888915,
+      "nw_tstat": 0.8260716809637291,
+      "ci_low_ann_pct": -0.7042421918402776,
+      "ci_high_ann_pct": 1.586348302951389,
+      "p_le_zero": 0.2218
+    },
+    "spread": {
+      "comparison": "Q1-Q5 timing",
+      "timing_ann_pct": 0.9015416666666665,
+      "nw_tstat": 1.0351765932069676,
+      "ci_low_ann_pct": -0.715579314236111,
+      "ci_high_ann_pct": 2.572539605034721,
+      "p_le_zero": 0.1352
+    }
+  },
+  "panel_regression": {
+    "Q1": {
+      "quintile": 1,
+      "beta": -0.0032289630467442513,
+      "se": 0.019513762704027403,
+      "tstat": -0.16547106243522336,
+      "pvalue": 0.8685732246740353,
+      "n_obs": 2880,
+      "n_clusters": 480,
+      "r2": 1.0426202357471936e-05
+    },
+    "Q5": {
+      "quintile": 5,
+      "beta": -0.02347722188746945,
+      "se": 0.01919914577390069,
+      "tstat": -1.2228263780039825,
+      "pvalue": 0.22139528023315613,
+      "n_obs": 2880,
+      "n_clusters": 480,
+      "r2": 0.0005511799475536039
+    }
+  },
+  "placebo": {
+    "observed": {
+      "Q1": 0.9197668341124762,
+      "Q5": 0.28041512214355496,
+      "Q1_minus_Q5": 0.48409830160853207
+    },
+    "tilt_matched": [
+      {
+        "placebo": "tilt-matched",
+        "series": "Q1",
+        "observed_sharpe": 0.9197668341124762,
+        "placebo_mean": 0.8134641740777242,
+        "placebo_p5": 0.650438434408862,
+        "placebo_p95": 0.9812486851343145,
+        "pct_of_placebos_below_observed": 0.861,
+        "p_value_one_sided": 0.139
+      },
+      {
+        "placebo": "tilt-matched",
+        "series": "Q5",
+        "observed_sharpe": 0.28041512214355496,
+        "placebo_mean": 0.38765361318279473,
+        "placebo_p5": 0.18763153837885663,
+        "placebo_p95": 0.5763271361675844,
+        "pct_of_placebos_below_observed": 0.1845,
+        "p_value_one_sided": 0.8155
+      },
+      {
+        "placebo": "tilt-matched",
+        "series": "Q1_minus_Q5",
+        "observed_sharpe": 0.48409830160853207,
+        "placebo_mean": 0.3519072576385797,
+        "placebo_p5": 0.12196640749109965,
+        "placebo_p95": 0.5881104308090452,
+        "pct_of_placebos_below_observed": 0.81,
+        "p_value_one_sided": 0.19
+      }
+    ],
+    "block_permuted": [
+      {
+        "placebo": "block-permuted",
+        "series": "Q1",
+        "observed_sharpe": 0.9197668341124762,
+        "placebo_mean": 0.7779694135359964,
+        "placebo_p5": 0.6320262216758415,
+        "placebo_p95": 0.9310524377028567,
+        "pct_of_placebos_below_observed": 0.934,
+        "p_value_one_sided": 0.066
+      },
+      {
+        "placebo": "block-permuted",
+        "series": "Q5",
+        "observed_sharpe": 0.28041512214355496,
+        "placebo_mean": 0.37881080616495516,
+        "placebo_p5": 0.18162269150781973,
+        "placebo_p95": 0.5763578229358112,
+        "pct_of_placebos_below_observed": 0.2,
+        "p_value_one_sided": 0.8
+      },
+      {
+        "placebo": "block-permuted",
+        "series": "Q1_minus_Q5",
+        "observed_sharpe": 0.48409830160853207,
+        "placebo_mean": 0.33544977942583626,
+        "placebo_p5": 0.09594171899026764,
+        "placebo_p95": 0.5817741071324389,
+        "pct_of_placebos_below_observed": 0.843,
+        "p_value_one_sided": 0.157
+      }
+    ]
+  },
+  "mechanism": {
+    "concentration": [
+      {
+        "quintile": 1,
+        "distinct_months_used": 614,
+        "share_top_decile": 0.3622534516765286,
+        "gini": 0.5212806539071886
+      },
+      {
+        "quintile": 2,
+        "distinct_months_used": 638,
+        "share_top_decile": 0.27829675761170425,
+        "gini": 0.4630593888324898
+      },
+      {
+        "quintile": 3,
+        "distinct_months_used": 645,
+        "share_top_decile": 0.24891002774474832,
+        "gini": 0.42811306522627485
+      },
+      {
+        "quintile": 4,
+        "distinct_months_used": 562,
+        "share_top_decile": 0.25804529201430276,
+        "gini": 0.43471952997199115
+      },
+      {
+        "quintile": 5,
+        "distinct_months_used": 428,
+        "share_top_decile": 0.38251692552767824,
+        "gini": 0.5930466694209031
+      }
+    ],
+    "stability": [
+      {
+        "quintile": 1,
+        "mean_jaccard_overlap": 0.7260056576975867,
+        "median_jaccard_overlap": 0.7391304347826086
+      },
+      {
+        "quintile": 2,
+        "mean_jaccard_overlap": 0.5287247014811084,
+        "median_jaccard_overlap": 0.5308641975308642
+      },
+      {
+        "quintile": 3,
+        "mean_jaccard_overlap": 0.5350823202951139,
+        "median_jaccard_overlap": 0.5471698113207547
+      },
+      {
+        "quintile": 4,
+        "mean_jaccard_overlap": 0.6120350105416777,
+        "median_jaccard_overlap": 0.6388888888888888
+      },
+      {
+        "quintile": 5,
+        "mean_jaccard_overlap": 0.8148622570633628,
+        "median_jaccard_overlap": 0.8350515463917526
+      }
+    ]
+  },
+  "long_rates": {
+    "Q1": {
+      "MKT": 0.8979166666666667,
+      "SMB": 0.5916666666666667,
+      "HML": 0.9166666666666666,
+      "RMW": 0.9875,
+      "CMA": 0.9541666666666667,
+      "MOM": 1.0
+    },
+    "Q5": {
+      "MKT": 0.6375,
+      "SMB": 0.84375,
+      "HML": 0.9083333333333333,
+      "RMW": 0.4875,
+      "CMA": 1.0,
+      "MOM": 0.8958333333333334
+    }
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "windows": [
+    {
+      "window": "1985-2024 (paper sample)",
+      "series": "Q1",
+      "n_months": 480,
+      "ann_return_pct": 4.002041666666667,
+      "sharpe": 0.9197668341124762,
+      "cum_return_pct": 376.22480188053834,
+      "hit_rate": 0.6333333333333333
+    },
+    {
+      "window": "1985-2024 (paper sample)",
+      "series": "Q5",
+      "n_months": 480,
+      "ann_return_pct": 1.3935416666666665,
+      "sharpe": 0.28041512214355496,
+      "cum_return_pct": 66.16615226757388,
+      "hit_rate": 0.5666666666666667
+    },
+    {
+      "window": "1985-2024 (paper sample)",
+      "series": "Q1_minus_Q5",
+      "n_months": 480,
+      "ann_return_pct": 2.6085000000000003,
+      "sharpe": 0.48409830160853207,
+      "cum_return_pct": 167.813744680355,
+      "hit_rate": 0.5395833333333333
+    },
+    {
+      "window": "1985-2024 (paper sample)",
+      "series": "long_only",
+      "n_months": 480,
+      "ann_return_pct": 4.021208333333333,
+      "sharpe": 0.970845452550003,
+      "cum_return_pct": 381.4696885503322,
+      "hit_rate": 0.6708333333333333
+    },
+    {
+      "window": "2025+ (post-publication)",
+      "series": "Q1",
+      "n_months": 17,
+      "ann_return_pct": 2.308235294117648,
+      "sharpe": 0.643102411498072,
+      "cum_return_pct": 3.2327415917865476,
+      "hit_rate": 0.47058823529411764
+    },
+    {
+      "window": "2025+ (post-publication)",
+      "series": "Q5",
+      "n_months": 17,
+      "ann_return_pct": -3.31764705882353,
+      "sharpe": -0.8201071173339352,
+      "cum_return_pct": -4.702072629504473,
+      "hit_rate": 0.47058823529411764
+    },
+    {
+      "window": "2025+ (post-publication)",
+      "series": "Q1_minus_Q5",
+      "n_months": 17,
+      "ann_return_pct": 5.625882352941177,
+      "sharpe": 1.334358159564111,
+      "cum_return_pct": 8.149792767922715,
+      "hit_rate": 0.7647058823529411
+    },
+    {
+      "window": "2025+ (post-publication)",
+      "series": "long_only",
+      "n_months": 17,
+      "ann_return_pct": 4.030588235294118,
+      "sharpe": 0.8731872836130397,
+      "cum_return_pct": 5.716794245644641,
+      "hit_rate": 0.5882352941176471
+    }
+  ],
+  "summary": {
+    "n_months": 17,
+    "sharpe_se": 0.8401680504168059,
+    "spread_in_sample": 0.48409830160853207,
+    "spread_post": 1.334358159564111,
+    "long_only_in_sample": 0.970845452550003,
+    "long_only_post": 0.8731872836130397,
+    "spread_beats_long_only_post": true
+  },
+  "current_regime": [
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-07",
+      "distance": 1.5576
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2004-04",
+      "distance": 1.6011
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2004-05",
+      "distance": 1.6271
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-09",
+      "distance": 1.6308
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2010-04",
+      "distance": 1.7139
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-05",
+      "distance": 1.7305
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-08",
+      "distance": 1.75
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-12",
+      "distance": 1.8137
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2021-06",
+      "distance": 1.9456
+    },
+    {
+      "as_of": "2026-05",
+      "analog_month": "2004-06",
+      "distance": 1.9663
+    }
+  ]
+}

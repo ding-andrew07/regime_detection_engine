@@ -1,0 +1,58 @@
+# Regenerable caches (pickled panels, similarity scores, logs)
+cache/
+
+# Local editor settings
+.claude/
+
+# --- Secrets & credentials ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials*.json
+secrets*.json
+*.secret
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Node ---
+node_modules/
+
+# --- Logs ---
+*.log
+
+# --- Large data / model files ---
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.hdf5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.parquet
+*.db
+*.sqlite
+*.sqlite3
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Test baselines needed by the regression tests
+!tests/fixtures/*.pkl
+
+# Price history from a licensed terminal: not redistributable
+data/*.xlsx

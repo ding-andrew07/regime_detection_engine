@@ -1,0 +1,88 @@
+{
+  "as_of": "2026-09",
+  "built_on": "2026-10-04",
+  "last_observation": {
+    "Market": "2026-09-30",
+    "Yield curve": "2026-09-30",
+    "Oil": "2026-08-31",
+    "Copper": "2026-09-30",
+    "Monetary policy": "2026-09-30",
+    "Volatility": "2026-10-31",
+    "Stock-bond correlation": "2026-10-31"
+  },
+  "stale_series": [
+    "Oil"
+  ],
+  "state_z": {
+    "Market": 1.145,
+    "Yield curve": 0.837,
+    "Oil": 0.988,
+    "Copper": 2.45,
+    "Monetary policy": 0.013,
+    "Volatility": 0.006,
+    "Stock-bond correlation": -0.034
+  },
+  "analogs": [
+    {
+      "month": "2004-04",
+      "distance": 0.967
+    },
+    {
+      "month": "2004-06",
+      "distance": 1.077
+    },
+    {
+      "month": "2004-05",
+      "distance": 1.26
+    },
+    {
+      "month": "2004-07",
+      "distance": 1.396
+    },
+    {
+      "month": "2011-07",
+      "distance": 1.401
+    }
+  ],
+  "unusualness": {
+    "knn10_distance": 1.427,
+    "percentile_vs_history": 0.265
+  },
+  "ewma_phase": {
+    "label": "resolution",
+    "months_in_phase": 0,
+    "ewma_mean": 4.966,
+    "percentile_vs_history": 0.859,
+    "recent": {
+      "2025-10": "elevated",
+      "2025-11": "elevated",
+      "2025-12": "crisis_onset",
+      "2026-01": "crisis_onset",
+      "2026-02": "crisis_onset",
+      "2026-03": "resolution",
+      "2026-04": "crisis_onset",
+      "2026-05": "crisis_onset",
+      "2026-06": "resolution",
+      "2026-07": "crisis_onset",
+      "2026-08": "crisis_onset",
+      "2026-09": "resolution"
+    }
+  },
+  "d1_shift": {
+    "flag_now": 1,
+    "last_shift": {
+      "shift_month": "2025-12",
+      "window": "2026-02 to 2027-01",
+      "open_for_next_month": true
+    }
+  },
+  "jump_model": {
+    "state": "calm",
+    "months_in_state": 21
+  },
+  "vintage_drift_vs_cache": {
+    "cache_end": "2026-08",
+    "max_abs_z_diff": 0.1701791736574031,
+    "months_differing_gt_0.1": 1
+  }
+}
